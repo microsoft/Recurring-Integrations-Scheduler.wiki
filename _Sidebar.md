@@ -1,7 +1,3 @@
-[PDF version](../blob/master/Recurring%20Integrations%20Scheduler.pdf)
-
-***
-
 * [Overview](#overview)
   * [Solution components](#solution-components)
   * [Data entities](#data-entities)
@@ -28,3 +24,8 @@
 * [Job management](#job-management)
   * [Delete job](#delete-job)
   * [Edit job](#edit-job)
+  * [Pause and resume job](#pause-and-resume-job)
+  * [Refresh grid](#refresh-grid)
+  * [Filters](#filters)
+  * [Logging](#logging)
+* [References](#references)
