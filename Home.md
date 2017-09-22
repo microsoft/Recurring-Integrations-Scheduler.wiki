@@ -1,5 +1,4 @@
-Overview
-===========
+# Overview
 
 Enterprise organizations use multitude of line of business (LOB) applications that requires information flow between their LOB applications. With Dynamics 365 for Finance and Operations (D365FO) hosted on Azure, there is a need to move data in/out of D365FO and on-premises LOB applications. *Recurring Integrations Scheduler* aka QuartzAX is one of the reference implementations that enables such integrations.
 
@@ -18,8 +17,7 @@ RIS is only one of the solutions that fulfill that purpose. Other like Logic App
 |No additional Azure cost|On-premises machine management & maintenance by customer|
 |Writes to local on-premises disk folders directly|Not auto scalable|
 
-Solution components
--------------------
+## Solution components
 
 Recurring Integrations Scheduler is a job scheduling application that is based on [Quartz.NET](https://www.quartz-scheduler.net/) solution. Quartz.NET is a C\# and .NET based job scheduling system. Job scheduling is often referred to as running batch jobs or batch processing. These batch jobs typically run in the background and do not involve user interaction.
 
@@ -29,8 +27,7 @@ Recurring Integrations Scheduler consists of two components:
 
 2.  Recurring Integrations Scheduler **application**: .NET application that     can be used as a configuration front-end for Recurring Integrations Scheduler service or as a completely independent, interactive application used to upload or download files to and from D365FO without Recurring Integrations Scheduler Service.
 
-Data Entities
--------------
+## Data Entities
 
 A data entity is an abstraction from the physical implementation of database tables. For example, in normalized tables, a lot of the data for each customer might be stored in a customer table, and then the rest might be spread across a small set of related tables. In this case, the data entity for the customer concept appears as one denormalized view, in which each row contains all the data from the customer table and its related tables.
 
@@ -40,16 +37,13 @@ Data entity provides conceptual abstraction and encapsulation (denormalized view
 
 ![](images/02.png)
 
-Installation
-===========
+# Installation
 
-Prerequisites and requirements
-------------------------------
+## Prerequisites and requirements
 
 Recurring Integrations Scheduler requires Windows machine with .Net Framework 4.5 installed. To connect to D365FO instance it requires registration of an application in Azure Active Directory. It is described in detail in **Registering an application in Azure Active Directory** section.
 
-Installation of Recurring Integrations Scheduler service and app
-----------------------------------------------------------------
+## Installation of Recurring Integrations Scheduler service and app
 
 Execute installer package.
 
@@ -117,8 +111,8 @@ Directory, execute the following steps:
 
 It is recommended to create a new application registration for every instance of D365FO that Recurring Integrations Scheduler will connect to. For example, with the base subscription offer, we get three environments Sandbox: Dev and Test, Sandbox: User Acceptance Test and Production. There should be separate applications registered in Azure Management portal for each of these instances.
 
-Granting access for AAD application in D365FO
-------------------------------------------------------------------------
+## Granting access for AAD application in D365FO
+
 The Azure AD Application(s) created in the previous step need(s) to be granted access to the specific instance of D365FO. This is required only if you are going to use service to service authentication type using secret key instead of user impersonation.
 
 Configuration is done by setting up the Client ID and user security context that this application runs against. Navigate to System Administration -\> Setup -\> Azure Active Directory applications. Enter the Client ID, Name of the application (can be different than the one specified in AAD setup) and User ID that this application is running under.
@@ -127,8 +121,7 @@ Configuration is done by setting up the Client ID and user security context that
 
 > **Note!** User Id RetailServiceAccount used above is only an example.
 
-Configuration of common parameters
-===========================
+# Configuration of common parameters
 
 ![](images/12.png)
 
@@ -144,8 +137,7 @@ Click on Parameters to configure Azure Active Directory App details and other pa
 
 ![](images/14.png)
 
-D365FO Instances
-----------------
+## D365FO Instances
 
 **Instances** grid provides option configure the D365FO instance that Recurring Integrations Scheduler is going to connect for integration. It is possible to configure more than one instance of D365FO instance with one Recurring Integrations Scheduler.
 
@@ -162,8 +154,7 @@ available.
 
 4.  **Tenant Id**: Tenant Id for your instance. This is the tenant that was used to deploy the D365FO instance. It can be domain name or GUID
 
-Azure Active Directory applications
----------------------
+## Azure Active Directory applications
 
 Recurring Integrations Scheduler supports both Native and Web API application types in Azure AD. User impersonation and service to service authentication using secret keys.
 
@@ -185,8 +176,7 @@ For **Authentication type** - **User** you do not need to specify secret key in 
 
 ![](images/18.png)
 
-Validation of parameters and connectivity
------------------------------------------
+## Validation of parameters and connectivity
 
 Validation of settings provided above, and connectivity check can be done by using the **Validate** button under Instances grid of Parameters form of Recurring Integrations Scheduler App.
 
@@ -196,13 +186,11 @@ Validation of settings provided above, and connectivity check can be done by usi
 
 Choose the authentication mechanism and click on validate. “OK” is displayed in the results window if connectivity and all the settings are valid. Otherwise you should see error message that will help you identify the issue.
 
-Job Groups
-----------
+## Job Groups
 
 This section of settings form is used to define job groups and provide meaningful grouping for them.
 
-Data Jobs
----------
+## Data Jobs
 
 This section in Parameters form is used to defined various export and import recurring data jobs that Recurring Integrations Scheduler will interact with.
 
@@ -224,18 +212,15 @@ The following fields need to be specified here for various recurring data jobs d
 
 4.  **Entity name** If data job type is Upload then it is required to specify target data entity name (it’s EN-US label)
 
-Folder names
-------------
+## Folder names
 
 This section of Parameters forms specifies default folder names used by scheduler jobs to move message files based on their status.
 
-Configuration of scheduler jobs
-========================
+# Configuration of scheduler jobs
 
 There are six job types in the solution: export, import, execution monitor, download, upload and processing monitor. The types: export, import, execution monitor, support the new API methods introduced in platform update 5, they are recommended for integration scenarios. The types: download, upload and processing monitor, support recurring data jobs present in D365FO since its release, they will be deprecated at some point in the future.
 
-Export job (recommended)
-------------------------
+## Export job (recommended)
 
 ![](images/22.png)
 
@@ -275,8 +260,7 @@ Export job (recommended)
 
 Click **Add to Schedule** to add job to list of scheduled jobs.
 
-Import job (recommended)
-------------------------
+## Import job (recommended)
 
 ![](images/24.png)
 
@@ -326,8 +310,9 @@ Import job (recommended)
 
 Click **Add to Schedule** to add job to list of scheduled jobs.
 
-Execution monitor job (recommended)
------------------------------------
+> **Note!** You can create a data package from _template file_ with only one data entity input file inside. Data projects with multiple data entities can only be used if you create your data package outside of RIS.
+
+## Execution monitor job (recommended)
 
 ![](images/26.png)
 
@@ -335,8 +320,7 @@ When enabled execution monitor job will scan **Successful uploads** folder looki
 
 After a file is moved another request is sent to D365FO. In response D365FO sends URL to execution summary page. It is saved as internet shortcut in the same folder as input file.
 
-Download job
-------------
+## Download job
 
 ![](images/27.png)
 
@@ -372,8 +356,7 @@ Download job
 
 Click **Add to Schedule** to add job to list of scheduled jobs.
 
-Upload Job
-----------
+## Upload Job
 
 ![](images/29.png)
 
@@ -421,56 +404,47 @@ Upload Job
 
 Click **Add to Schedule** to add job to list of scheduled jobs.
 
-Processing monitor job
-----------------------
+## Processing monitor job
 
 ![](images/31.png)
 
 When enabled processing monitor job will scan **Successful uploads** folder looking for files with extension specified in **Status file extension** field on Upload job configuration form. It will then query D365FO for status of message id. Based on the response, the input file will be moved to the **Processing success** or **Processing errors** folder. The third option is that file was not yet processed, and it will stay in **Successful uploads** folder waiting for next run of processing monitor job.
 
-Schedule.xml file
------------------
+## Schedule.xml file
 
 When the scheduler service is used then jobs configuration needs to be saved in the Schedule.xml file in installation folder. Application will prompt you when any change was made to the schedule and file needs to be saved.
 
 ![](images/32.png)
 
-Job management
-==============
+# Job management
 
-Delete job
-----------
+## Delete job
 
 Delete job will remove the selected job from the schedule processed by the scheduler.
 
-Edit job
---------
+## Edit job
 
 Edit job can be used to edit selected job from the schedule and modify it settings.
 
 > **Note!** When you change setting on Parameters form this change will not be updated in job settings. You need to edit it and select new or updated setting (in example AAD application entry with updated secret key)**
 
-Pause and Resume Job
---------------------
+## Pause and Resume Job
 
 Pause job can be used to pause selected job from the schedule and running it at the scheduled frequency. Resume job is used to restart the job that has been paused. Once the job is resumed, it will restart the run from that point of time, but it will respect trigger recurrence.
 
 Pause all will pause all the jobs defined in the schedule and all of them will not run. Resume all will resume all the paused jobs and put them back on schedule. They will run again based on the frequency defined.
 
-Refresh Grid
-------------
+## Refresh Grid
 
 Refreshes information on the main grid. You can see last time when job was run and next planned trigger. Grid does not refresh automatically. Use F5 keyboard shortcut for fastest refresh.
 
-Filters
--------
+## Filters
 
 It is possible to filter the grid by instance name or job name. Enter searched string in one of the two textboxes in bottom left part of the main form.
 
 ![](images/33.png)
 
-Logging
--------
+## Logging
 
 Recurring Integrations Scheduler logs its events to Event Log. Dedicated log can be found in Application and Services Logs section of Event Viewer.
 
@@ -478,8 +452,7 @@ Recurring Integrations Scheduler logs its events to Event Log. Dedicated log can
 
 By default, Recurring Integrations Scheduler logs only errors and limited amount of information events. Log level can be changed to more explicit when additional information is logged for tracing purpose.
 
-References
-==========
+# References
 
 *Quartz.NET* - Quartz.NET is a full-featured, open source job scheduling system that can be used from smallest apps to large scale enterprise systems and Recurring Integrations Scheduler is using it.
 
