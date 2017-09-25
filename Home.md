@@ -218,7 +218,7 @@ This section of Parameters forms specifies default folder names used by schedule
 
 # Configuration of scheduler jobs
 
-There are six job types in the solution: export, import, execution monitor, download, upload and processing monitor. The types: export, import, execution monitor, support the new API methods introduced in platform update 5, they are recommended for integration scenarios. The types: download, upload and processing monitor, support recurring data jobs present in D365FO since its release, they will be deprecated at some point in the future.
+There are six job types in the solution: export, import, execution monitor, download, upload and processing monitor. The types: export, import, execution monitor, support the new [package API](https://docs.microsoft.com/en-us/dynamics365/unified-operations/dev-itpro/data-entities/data-management-api) methods introduced in platform update 5. Those are recommended for integration scenarios. The types: download, upload and processing monitor, support recurring data jobs present in D365FO since its first release.
 
 ## Export job (recommended)
 
@@ -457,6 +457,8 @@ By default, Recurring Integrations Scheduler logs only errors and limited amount
 *Quartz.NET* - Quartz.NET is a full-featured, open source job scheduling system that can be used from smallest apps to large scale enterprise systems and Recurring Integrations Scheduler is using it.
 
 [Data Entities in Dynamics 365 for Finance and Operations](https://docs.microsoft.com/en-us/dynamics365/unified-operations/dev-itpro/data-entities/data-entities?toc=/dynamics365/unified-operations/dev-itpro/toc.json)
+
+[Data management package API](https://docs.microsoft.com/en-us/dynamics365/unified-operations/dev-itpro/data-entities/data-management-api)
 
 [Recurring Integrations](https://docs.microsoft.com/en-us/dynamics365/unified-operations/dev-itpro/data-entities/recurring-integrations)
 
