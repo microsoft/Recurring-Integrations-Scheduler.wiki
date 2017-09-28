@@ -41,9 +41,11 @@ Data entity provides conceptual abstraction and encapsulation (denormalized view
 
 ## Prerequisites and requirements
 
-Recurring Integrations Scheduler requires Windows machine with .Net Framework 4.5 installed. To connect to D365FO instance it requires registration of an application in Azure Active Directory. It is described in detail in **Registering an application in Azure Active Directory** section.
+Recurring Integrations Scheduler requires Windows machine with .Net Framework 4.5 installed. To connect to D365FO instance it requires registration of an application in Azure Active Directory. It is described in detail in [Registering an application in Azure Active Directory](#registering-an-application-in-azure-active-directory) section.
 
 ## Installation of Recurring Integrations Scheduler service and app
+
+Download latest release from [releases section](https://github.com/Microsoft/Recurring-Integrations-Scheduler/releases) or compile your own installation package by following instructions found in [Setup](https://github.com/Microsoft/Recurring-Integrations-Scheduler/tree/master/Setup) folder.
 
 Execute installer package.
 
@@ -71,7 +73,7 @@ Registering an application in Azure Active Directory
 D365FO implements Azure Active Directory based authentication for Web Services. Azure Active Directory Service provides identity as a service with support for industry-standard protocols. D365FO outsources authentication to Azure AD and any integration application like Recurring Integrations Scheduler must be registered in directory prior to use.
 
 To integrate an application like Recurring Integrations Scheduler with Azure Active Directory (Azure AD) to provide secure sign-in and authorization for services, we need to register the details of this application with Azure AD through Azure Management portal. There are two versions of Azure Management
-Portal: *https://portal.azure.com* and *https://manage.windowsazure.com*. It is possible to register the application using any of them. Register an application by following the instructions in “[Basics of Registering an Application in Azure AD](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-authentication-scenarios)” section in Authentication Scenarios for Azure AD.
+Portal: https://portal.azure.com and https://manage.windowsazure.com. It is possible to register the application using any of them. Register an application by following the instructions in [Basics of Registering an Application in Azure AD](https://docs.microsoft.com/en-us/azure/active-directory/develop/active-directory-authentication-scenarios) section in Authentication Scenarios for Azure AD.
 
 As part of the setup for registering an application in Azure AD, we will provide and obtain the fields that are required. The most important fields are listed below. We recommend registering native application type and define secret key to be able to use the service-to-service authentication flow.
 
