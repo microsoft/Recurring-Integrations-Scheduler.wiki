@@ -286,7 +286,7 @@ Click **Add to Schedule** to add job to list of scheduled jobs.
 
 -   **Processing errors folder**: Files are moved to this folder when Execution monitor job is enabled and when import status is not successful
 
--   **Package template**: Path to package template file. When specified then job will zip source files from Input folder into package template “envelope”. Package template needs to be in sync with file format and content. When this file is empty then it is assumed that files in Input folder are already data packages
+-   **Package template**: Path to package template file (zip archive). When it specified then the import job will zip source files from Input folder into package template “envelope”. Package template (manifest file in it) needs to be in sync with input file format and content. When this field is empty then it is assumed that files in Input folder are already data packages
 
 -   **Legal entity**: Target legal entity to which data should be imported
 
