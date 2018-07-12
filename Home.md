@@ -165,7 +165,7 @@ Choose the authentication mechanism and click on validate. “OK” is displayed
 
 This section of settings form is used to define job groups and provide meaningful grouping for them.
 
-![](images/77.jpg)
+![](images/77.png)
 
 ## Data Jobs
 
@@ -193,7 +193,7 @@ The following fields need to be specified here for various recurring data jobs d
 
 This section of Parameters forms specifies default folder names used by scheduler jobs to move message files based on their status.
 
-![](images/78.jpg)
+![](images/78.png)
 
 # Configuration of scheduler jobs
 
