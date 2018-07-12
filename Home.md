@@ -1,4 +1,4 @@
-# Overview
+﻿# Overview
 
 Enterprise organizations use multitude of line of business (LOB) applications that requires information flow between their LOB applications. With Dynamics 365 for Finance and Operations (D365FO) hosted on Azure, there is a need to move data in/out of D365FO and on-premises LOB applications. **Recurring Integrations Scheduler** aka *QuartzAX* is one of the reference implementations that enables such integrations.
 
@@ -41,7 +41,7 @@ Data entity provides conceptual abstraction and encapsulation (denormalized view
 
 ## Prerequisites and requirements
 
-Recurring Integrations Scheduler requires Windows machine with .Net Framework 4.5 installed. To connect to D365FO instance it requires registration of an application in Azure Active Directory. It is described in detail in [Registering an application in Azure Active Directory](#registering-an-application-in-azure-active-directory) section.
+Recurring Integrations Scheduler requires Windows machine with .Net Framework 4.6.1 installed. To connect to D365FO instance it requires registration of an application in Azure Active Directory. It is described in detail in [Registering an application in Azure Active Directory](#registering-an-application-in-azure-active-directory) section.
 
 ## Installation of Recurring Integrations Scheduler service and app
 
@@ -131,11 +131,11 @@ available.
 
 ## Azure Active Directory applications
 
-Recurring Integrations Scheduler supports both Native and Web API application types in Azure AD. User impersonation and service to service authentication using secret keys.
+Recurring Integrations Scheduler supports both Native and Service to Service (Web API application types) in Azure AD. User impersonation and service to service authentication using secret keys.
 
 ![](images/16.png)
 
-Click on + to add or Edit to edit the sample Service to Service app details and provide the information for following fields
+Click on + to add or Edit to edit the sample Service to Service application details and provide the information for following fields
 
 ![](images/17.png)
 
@@ -165,6 +165,8 @@ Choose the authentication mechanism and click on validate. “OK” is displayed
 
 This section of settings form is used to define job groups and provide meaningful grouping for them.
 
+![](images/77.jpg)
+
 ## Data Jobs
 
 This section in Parameters form is used to defined various export and import recurring data jobs that Recurring Integrations Scheduler will interact with.
@@ -190,6 +192,8 @@ The following fields need to be specified here for various recurring data jobs d
 ## Folder names
 
 This section of Parameters forms specifies default folder names used by scheduler jobs to move message files based on their status.
+
+![](images/78.jpg)
 
 # Configuration of scheduler jobs
 
@@ -230,6 +234,12 @@ There are six job types in the solution: export, import, execution monitor, down
 -   **AAD application**: Choose AAD application
 
 -   **User**: Choose user if user impersonation method was specified earlier
+
+-   **Number of retries**: Select the number of retries that will be done to attempt for a succesfull execution
+
+-   **Delay (seconds)**: Specify the delay in seconds for starting a new attempt for executing a failed job
+
+-   **Pause job when exception occurs**: Select if you want to pause (put the job on hold) when the job was not able to execute succesfully (incl. the retries)
 
 -   **Recurrence**: Define simple recurrence trigger when job should run or complex Cron expression based trigger that provide tremendously scheduling flexibility. For example – expression “0 0 12 \* \* ?” indicates run at 12pm (noon) every day. Extensive list of expressions and how to define these are provided as part of Quartz.NET [documentation](http://www.quartz-scheduler.net/documentation/quartz-2.x/tutorial/crontrigger.html)
 
@@ -283,6 +293,12 @@ Click **Add to Schedule** to add job to list of scheduled jobs.
 
 -   **Recurrence**: Define simple recurrence trigger when job should run or complex Cron expression based trigger that provide tremendously scheduling flexibility. For example – expression “0 0 12 \* \* ?” indicates run at 12pm (noon) every day. Extensive list of expressions and how to define these are provided as part of Quartz.NET [documentation](http://www.quartz-scheduler.net/documentation/quartz-2.x/tutorial/crontrigger.html)
 
+-   **Number of retries**: Select the number of retries that will be done to attempt for a succesfull execution
+
+-   **Delay (seconds)**: Specify the delay in seconds for starting a new attempt for executing a failed job
+
+-   **Pause job when exception occurs**: Select if you want to pause (put the job on hold) when the job was not able to execute succesfully (incl. the retries)
+
 Click **Add to Schedule** to add job to list of scheduled jobs.
 
 > **Note!** You can create a data package from _template file_ with only one data entity input file inside. Data projects with multiple data entities can only be used if you create your data package outside of RIS.
@@ -328,6 +344,12 @@ After a file is moved another request is sent to D365FO. In response D365FO send
 -   **User**: Choose user if user impersonation method was specified earlier
 
 -   **Recurrence**: Define simple recurrence trigger when job should run or complex Cron expression based trigger that provide tremendously scheduling flexibility. For example – expression “0 0 12 \* \* ?” indicates run at 12pm (noon) every day. Extensive list of expressions and how to define these are provided as part of Quartz.NET [documentation](http://www.quartz-scheduler.net/documentation/quartz-2.x/tutorial/crontrigger.html)
+
+-   **Number of retries**: Select the number of retries that will be done to attempt for a succesfull execution
+
+-   **Delay (seconds)**: Specify teh delay in seconds for starting a new attempt for executing a failed job
+
+-   **Pause job when exception occurs**: Select if you want to pause (put the job on hold) when the job was not able to execute succesfully (incl. the retries)
 
 Click **Add to Schedule** to add job to list of scheduled jobs.
 
@@ -376,6 +398,12 @@ Click **Add to Schedule** to add job to list of scheduled jobs.
 -   **User**: Choose user if user impersonation method was specified earlier
 
 -   **Recurrence**: Define simple recurrence trigger when job should run or complex Cron expression based trigger that provide tremendously scheduling flexibility. For example – expression “0 0 12 \* \* ?” indicates run at 12pm (noon) every day. Extensive list of expressions and how to define these are provided as part of Quartz.NET [documentation](http://www.quartz-scheduler.net/documentation/quartz-2.x/tutorial/crontrigger.html)
+
+-   **Number of retries**: Select the number of retries that will be done to attempt for a succesfull execution
+
+-   **Delay (seconds)**: Specify teh delay in seconds for starting a new attempt for executing a failed job
+
+-   **Pause job when exception occurs**: Select if you want to pause (put the job on hold) when the job was not able to execute succesfully (incl. the retries)
 
 Click **Add to Schedule** to add job to list of scheduled jobs.
 
