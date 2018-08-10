@@ -1,6 +1,6 @@
 ﻿# Overview
 
-Enterprise organizations use multitude of line of business (LOB) applications that requires information flow between their LOB applications. With Dynamics 365 for Finance and Operations (D365FO) hosted on Azure, there is a need to move data in/out of D365FO and on-premises LOB applications. **Recurring Integrations Scheduler** aka *QuartzAX* is one of the reference implementations that enables such integrations.
+Enterprise organizations use multitude of line of business (LOB) applications that requires information flow between their LOB applications. With Dynamics 365 for Finance and Operations (D365FO) hosted on Azure, there is a need to move data in/out of D365FO and on-premises LOB applications. **Recurring Integrations Scheduler** aka *QuartzAX* is one of the reference implementations that enables such integrations. We see this tool to be a good implementation accelerator for use during the implementation phase of the project for data migration, ad hoc file integration needs and to be used as a proof of concept validator among others.
 
 ![](images/01.png)
 
