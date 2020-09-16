@@ -199,7 +199,7 @@ This section of Parameters forms specifies default folder names used by schedule
 
 There are six job types in the solution: export, import, execution monitor, download, upload and processing monitor. The types: export, import, execution monitor, support the new [package API](https://docs.microsoft.com/en-us/dynamics365/unified-operations/dev-itpro/data-entities/data-management-api) methods introduced in platform update 5. Those are recommended for integration scenarios. The types: download, upload and processing monitor, support recurring data jobs present in D365FO since its first release.
 
-## Export job (recommended)
+## Export job
 
 ![](images/22.png)
 
@@ -245,7 +245,7 @@ There are six job types in the solution: export, import, execution monitor, down
 
 Click **Add to Schedule** to add job to list of scheduled jobs.
 
-## Import job (recommended)
+## Import job
 
 ![](images/24.png)
 
@@ -303,7 +303,7 @@ Click **Add to Schedule** to add job to list of scheduled jobs.
 
 > **Note!** You can create a data package from _template file_ with only one data entity input file inside. Data projects with multiple data entities can only be used if you create your data package outside of RIS.
 
-## Execution monitor job (recommended)
+## Execution monitor job
 
 ![](images/26.png)
 
